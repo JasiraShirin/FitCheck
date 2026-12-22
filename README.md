@@ -45,8 +45,6 @@ Built by **Jasira Shirin**.
 
 ## Tech stack
 
-## Tech stack
-
 - Python, Django 5.2, SQLite
 - Google Gemini API (`google-genai`) with structured JSON output
 - Pydantic (result schema and validation)
