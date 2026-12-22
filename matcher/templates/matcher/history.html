@@ -31,7 +31,7 @@
             <div class="history-text">
               <div class="history-job">{{ item.job_description|truncatechars:80 }}</div>
               <div class="history-summary">{{ item.summary|truncatechars:140 }}</div>
-              <time class="history-date local-time" datetime="{{ item.created_at.isoformat }}">{{ item.created_at|date:"d M Y, H:i" }} UTC</time>
+              <time class="history-date local-time" datetime="{{ item.created_at.isoformat }}">{{ item.created_at|date:"d M Y, h:i A" }} IST</time>
             </div>
             <span class="history-arrow" aria-hidden="true">›</span>
           </a>

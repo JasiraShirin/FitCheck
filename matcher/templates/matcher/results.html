@@ -6,7 +6,7 @@
 <section class="hero hero-small">
   <h1>Your results</h1>
   {% if analysis %}
-    <p class="hero-date mb-2">Analyzed <time class="local-time" datetime="{{ analysis.created_at.isoformat }}">{{ analysis.created_at|date:"d M Y, H:i" }} UTC</time></p>
+    <p class="hero-date mb-2">Analyzed <time class="local-time" datetime="{{ analysis.created_at.isoformat }}">{{ analysis.created_at|date:"d M Y, h:i A" }} IST</time></p>
   {% endif %}
   <div class="d-flex justify-content-center gap-2 mt-2">
     <a href="{% url 'matcher:home' %}" class="btn btn-ghost">Check another resume</a>
