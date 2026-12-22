@@ -1,0 +1,26 @@
+{% extends "matcher/base.html" %}
+{% comment %}
+  Shared layout for all error pages (404, 500, 403, 400).
+  Each error page fills in the code, title and message blocks.
+  Django only uses these pages when DEBUG is False (on the live server).
+{% endcomment %}
+
+{% block title %}{% block page_title %}Error{% endblock %} · FitCheck{% endblock %}
+
+{% block hero %}
+<section class="hero hero-small"></section>
+{% endblock %}
+
+{% block content %}
+<div class="overlap">
+  <div class="card-soft error-card">
+    <div class="error-code">{% block code %}{% endblock %}</div>
+    <h1 class="error-title">{% block heading %}{% endblock %}</h1>
+    <p class="error-message">{% block message %}{% endblock %}</p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <a href="{% url 'matcher:home' %}" class="btn btn-brand">Go to the home page</a>
+      <button type="button" class="btn btn-outline-secondary error-back" onclick="history.back()">Go back</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

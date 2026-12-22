@@ -1,0 +1,85 @@
+{% extends "matcher/base.html" %}
+
+{% block hero %}
+<section class="hero">
+  <h1>Does your resume fit the job?</h1>
+  <p>Upload your resume (or type your details) and paste a job description. Get a match score, your skill gaps, and bullet points rewritten for the role.</p>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="overlap">
+  {% if error %}
+    <div class="alert alert-danger rounded-4 shadow-sm">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" id="match-form" class="card-soft" novalidate>
+    {% csrf_token %}
+
+    <div class="row g-4">
+      <div class="col-md-6 d-flex flex-column">
+        <span class="form-label">{{ form.resume.label }}</span>
+        <!-- Clicking this box opens the (hidden) file picker below it -->
+        <label for="{{ form.resume.id_for_label }}" class="upload-box flex-grow-1{% if form.resume_text.value or form.resume_text.errors %} compact{% endif %}">
+          <svg class="upload-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span id="upload-title" class="fw-semibold">Click to choose your resume</span>
+          <span id="upload-hint" class="small text-muted">PDF only · max 5 MB</span>
+        </label>
+        {{ form.resume }}
+        {% for err in form.resume.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+
+        <!-- For people without a PDF: a link that opens a text box -->
+        <button type="button" id="type-toggle" class="btn btn-link link-accent px-0 mt-2 text-start">
+          No PDF? Type your details instead
+        </button>
+        <div id="type-box" class="{% if not form.resume_text.value and not form.resume_text.errors %}d-none{% endif %}">
+          <label for="{{ form.resume_text.id_for_label }}" class="form-label small">{{ form.resume_text.label }}</label>
+          {{ form.resume_text }}
+          {% for err in form.resume_text.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+          <div class="small text-muted mt-1">If you also upload a PDF, the PDF is used.</div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="{{ form.job_description.id_for_label }}" class="form-label">{{ form.job_description.label }}</label>
+        {{ form.job_description }}
+        {% for err in form.job_description.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+      </div>
+    </div>
+
+    <button type="submit" id="submit-btn" class="btn btn-brand btn-lg w-100 mt-4">Analyze match</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // After a PDF is chosen, show its name inside the upload box.
+  document.getElementById("{{ form.resume.id_for_label }}").addEventListener("change", function () {
+    const box = document.querySelector(".upload-box");
+    if (this.files.length) {
+      box.classList.add("has-file");
+      document.getElementById("upload-title").textContent = "✓ " + this.files[0].name;
+      document.getElementById("upload-hint").textContent = "Click to choose a different file";
+    }
+  });
+
+  // Show or hide the "type your details" box.
+  document.getElementById("type-toggle").addEventListener("click", function () {
+    const box = document.getElementById("type-box");
+    box.classList.toggle("d-none");
+    const open = !box.classList.contains("d-none");
+    document.querySelector(".upload-box").classList.toggle("compact", open);
+    if (open) {
+      document.getElementById("{{ form.resume_text.id_for_label }}").focus();
+    }
+  });
+
+  // Stop double-clicks and show that the request is running (Gemini can take a few seconds).
+  document.getElementById("match-form").addEventListener("submit", function () {
+    const btn = document.getElementById("submit-btn");
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Analyzing… this can take up to a minute';
+  });
+</script>
+{% endblock %}
