@@ -19,6 +19,32 @@ Built by **Jasira Shirin**.
 - **Friendly errors:** clear messages for empty inputs, scanned or broken PDFs, long text, no internet, rate limits and a busy AI service, plus custom error pages
 - **Mobile-friendly** design with Bootstrap
 
+- **Mobile-friendly** design with Bootstrap
+
+## Screenshots
+
+### Upload your resume and job description
+
+<img width="2015" height="1122" alt="Screenshot_22-12-2026_201745_127 0 0 1" src="https://github.com/user-attachments/assets/99128a9c-9d1a-43d3-b5dc-129f83cdbcb0" />
+
+
+### Match score and skill gaps
+
+<img width="2014" height="1045" alt="Screenshot_22-12-2026_202126_127 0 0 1" src="https://github.com/user-attachments/assets/57d1319b-188a-4de7-9f56-1381e184341d" />
+
+
+### Rewritten bullet points
+
+<img width="1982" height="690" alt="Screenshot_22-12-2026_202152_127 0 0 1" src="https://github.com/user-attachments/assets/efc46f4c-2ef6-4f4e-989b-8d3dd9fb2b29" />
+
+
+### Career chatbot
+
+<img width="1914" height="1064" alt="Screenshot_22-12-2026_202215_127 0 0 1" src="https://github.com/user-attachments/assets/a95b1305-7949-4247-92d8-6075722d25b3" />
+
+
+## Tech stack
+
 ## Tech stack
 
 - Python, Django 5.2, SQLite
