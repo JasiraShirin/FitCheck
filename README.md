@@ -19,7 +19,7 @@ Built by **Jasira Shirin**.
 - **Friendly errors:** clear messages for empty inputs, scanned or broken PDFs, long text, no internet, rate limits and a busy AI service, plus custom error pages
 - **Mobile-friendly** design with Bootstrap
 
-- **Mobile-friendly** design with Bootstrap
+  
 
 ## Screenshots
 
